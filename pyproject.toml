@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memorymate"
+version = "0.1.0"
+description = "Stateful personal assistant with long-term memory (mem0 + Groq)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mem0ai",
+    "groq",
+    "fastapi",
+    "uvicorn[standard]",
+    "python-dotenv",
+    "pydantic",
+    "sentence-transformers",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+memorymate = "memorymate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,20 @@
+vector_store:
+  provider: qdrant
+  config:
+    path: ./data/qdrant
+    embedding_model_dims: 384
+
+llm:
+  provider: groq
+  config:
+    # Overridden at runtime by GROQ_MEM0_MODEL (default: llama-3.1-8b-instant).
+    # Uses a separate Groq rate-limit bucket from the chat model.
+    model: llama-3.1-8b-instant
+    temperature: 0.1
+    max_tokens: 512
+
+embedder:
+  provider: huggingface
+  config:
+    model: multi-qa-MiniLM-L6-cos-v1
+    embedding_dims: 384

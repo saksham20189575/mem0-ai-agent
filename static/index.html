@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemoryMate</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <main class="app">
+        <header class="header">
+          <div class="header-title">
+            <h1>MemoryMate</h1>
+            <p class="subtitle">Stateful assistant with long-term memory</p>
+          </div>
+          <label class="user-id-field">
+            <span>User</span>
+            <input id="user-id" type="text" autocomplete="off" spellcheck="false" />
+          </label>
+        </header>
+
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+        <section id="chat" class="chat" aria-live="polite"></section>
+
+        <div id="loading" class="loading hidden" aria-live="polite">
+          <span class="spinner"></span>
+          <span>MemoryMate is thinking…</span>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <input
+            id="message-input"
+            type="text"
+            placeholder="Type a message…"
+            autocomplete="off"
+            required
+          />
+          <button id="send-button" type="submit">Send</button>
+        </form>
+      </main>
+
+      <aside id="memories-panel" class="memories-panel">
+        <div class="memories-header">
+          <h2>Memories</h2>
+          <button id="toggle-memories" type="button" class="ghost-button">Hide</button>
+        </div>
+        <p class="memories-hint">Retrieved for the latest turn — semantic scores show meaning match</p>
+        <ul id="memories-used" class="memories-list"></ul>
+        <button id="load-all-memories" type="button" class="secondary-button">
+          View all stored memories
+        </button>
+        <p class="memories-hint memories-all-hint hidden" id="memories-all-hint">
+          Timestamps show when each fact was last reconciled
+        </p>
+        <ul id="memories-all" class="memories-list hidden"></ul>
+      </aside>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

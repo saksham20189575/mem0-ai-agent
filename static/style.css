@@ -1,0 +1,291 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f1419;
+  color: #e7e9ea;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: #71767b;
+  font-size: 0.9rem;
+}
+
+.user-id-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #71767b;
+}
+
+.user-id-field input {
+  width: 10rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #38444d;
+  background: #000;
+  color: #e7e9ea;
+}
+
+.error-banner {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #3d1214;
+  border: 1px solid #8b2630;
+  color: #ffb4b4;
+}
+
+.error-banner.hidden,
+.loading.hidden,
+.hidden {
+  display: none !important;
+}
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 320px;
+}
+
+.message-row {
+  display: flex;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.assistant {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message-row.user .bubble {
+  background: #1d9bf0;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.message-row.assistant .bubble {
+  background: #16181c;
+  border: 1px solid #38444d;
+  border-bottom-left-radius: 4px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #71767b;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #38444d;
+  border-top-color: #1d9bf0;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.composer input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #38444d;
+  background: #000;
+  color: #e7e9ea;
+}
+
+.composer input:disabled,
+.composer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.composer button,
+.secondary-button,
+.ghost-button {
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.composer button {
+  padding: 0.75rem 1.25rem;
+  background: #1d9bf0;
+  color: #fff;
+}
+
+.secondary-button {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  background: #16181c;
+  color: #e7e9ea;
+  border: 1px solid #38444d;
+}
+
+.ghost-button {
+  padding: 0.35rem 0.65rem;
+  background: transparent;
+  color: #71767b;
+}
+
+.memories-panel {
+  border-left: 1px solid #38444d;
+  background: #0b0f14;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.memories-panel.collapsed {
+  display: none;
+}
+
+.memories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.memories-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.memories-hint {
+  margin: 0.5rem 0 0.75rem;
+  color: #71767b;
+  font-size: 0.85rem;
+}
+
+.memories-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.memories-list li {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: #16181c;
+  border: 1px solid #38444d;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.memories-list .score,
+.memories-list .timestamp {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.memories-list .score {
+  color: #71767b;
+}
+
+.memories-list .score-high {
+  color: #6ee7a0;
+}
+
+.memories-list .score-mid {
+  color: #e7c76e;
+}
+
+.memories-list .score-low {
+  color: #71767b;
+}
+
+.memories-list .timestamp {
+  color: #6e9fd4;
+}
+
+.memories-all-hint {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.memories-empty {
+  color: #71767b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .memories-panel {
+    border-left: none;
+    border-top: 1px solid #38444d;
+  }
+}

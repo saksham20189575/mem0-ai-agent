@@ -1,0 +1,8 @@
+mem0ai
+groq
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+sentence-transformers
+pyyaml
